@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>SA Energy Demand Forecaster</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+  </head>
+  <body>
+    <h1>South African Energy Demand Forecast</h1>
+    <canvas id="chart" width="800" height="400"></canvas>
+    <script>
+      async function drawChart() {
+        // Asks our FastAPI backend for the 24-hour forecast,
+        // then plots it as a line chart using Chart.js.
+        const response = await fetch("http://127.0.0.1:8000/forecast");
+        const data = await response.json();
+        new Chart(document.getElementById("chart"), {
+          type: "line",
+          data: {
+            labels: data.hours,
+            datasets: [
+              {
+                label: "Demand (MW)",
+                data: data.demand_mw,
+                borderColor: "#e8a317",
+                tension: 0.3,
+              },
+            ],
+          },
+        });
+      }
+      drawChart();
+    </script>
+  </body>
+</html>
