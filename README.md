@@ -6,16 +6,17 @@ A containerised full-stack app that serves 24-hour electricity demand forecasts 
 
 ## Architecture
 
-| Service | Tech | Role |
-|---|---|---|
-| Backend | FastAPI (Python) | Serves forecasts as JSON and saves each one to the database |
-| Database | MongoDB | Stores every forecast with a timestamp |
-| Frontend | HTML, JavaScript, Chart.js | Fetches the forecast and plots it |
+| Service  | Tech                       | Role                                                        |
+| -------- | -------------------------- | ----------------------------------------------------------- |
+| Backend  | FastAPI (Python)           | Serves forecasts as JSON and saves each one to the database |
+| Database | MongoDB                    | Stores every forecast with a timestamp                      |
+| Frontend | HTML, JavaScript, Chart.js | Fetches the forecast and plots it                           |
 
 ## API
 
 - `GET /health` returns the service status.
 - `GET /forecast` returns `{ "hours": [...], "demand_mw": [...] }` and stores the result in MongoDB.
+- `GET /history` returns the peak and average demand of the 5 most recent forecasts, built with a MongoDB aggregation pipeline.
 
 ## Run with Docker Compose
 
@@ -39,10 +40,19 @@ python -m venv .venv
 
 3. Open `frontend/index.html` in your browser.
 
+## Tests and formatting
+
+```bash
+cd backend
+python -m pytest     # unit tests (Arrange-Act-Assert)
+python -m black .    # code formatting
+```
+
 ## Roadmap
 
+- [x] `/history` endpoint using a MongoDB aggregation pipeline
 - [ ] Train a real time-series model (scikit-learn) on South African load data
-- [ ] History page showing past forecasts from MongoDB
+- [ ] History page in the frontend showing past forecasts
 - [ ] Load-shedding stage as a model feature
 - [ ] Deploy online with MongoDB Atlas
 
