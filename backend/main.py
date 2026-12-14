@@ -1,10 +1,11 @@
-import math
 import os
 from datetime import datetime, timezone
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pymongo import MongoClient
+
+from demand import demand_curve
 
 # Create the web app. Everything below plugs into this object.
 app = FastAPI()
@@ -28,18 +29,9 @@ def health():
 
 @app.get("/forecast")
 def forecast():
-    # Builds a fake 24-hour demand curve in megawatts (MW): a base load
-    # plus a morning peak (~7am) and a bigger evening peak (~7pm).
-    # It also SAVES each forecast to MongoDB with a timestamp.
-    hours = list(range(24))
-    demand = [
-        round(
-            26000
-            + 4000 * math.exp(-((h - 7) ** 2) / 6)
-            + 6000 * math.exp(-((h - 19) ** 2) / 5)
-        )
-        for h in hours
-    ]
+    # Gets the simulated 24-hour demand curve from demand.py,
+    # SAVES it to MongoDB with a timestamp, and returns it as JSON.
+    hours, demand = demand_curve()
     db.forecasts.insert_one(
         {"created_at": datetime.now(timezone.utc), "hours": hours, "demand_mw": demand}
     )
