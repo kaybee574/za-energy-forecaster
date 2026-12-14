@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Forecast History — SA Energy Demand Forecaster</title>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html">Forecast</a> |
+      <a href="history.html">History</a>
+    </nav>
+
+    <h1>Recent Forecasts</h1>
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Created (local time)</th>
+          <th>Peak MW</th>
+          <th>Average MW</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <script>
+      async function loadHistory() {
+        // Fetches the 5 latest forecast summaries from our FastAPI /history endpoint.
+        const response = await fetch("http://127.0.0.1:8000/history");
+        const history = await response.json();
+        const rows = document.getElementById("rows");
+        rows.innerHTML = "";
+        for (const item of history) {
+          const tr = document.createElement("tr");
+          const created = new Date(item.created_at).toLocaleString();
+          tr.innerHTML = `<td>${created}</td><td>${item.peak_mw}</td><td>${item.average_mw.toFixed(1)}</td>`;
+          rows.appendChild(tr);
+        }
+      }
+      loadHistory();
+    </script>
+  </body>
+</html>
