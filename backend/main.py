@@ -31,3 +31,20 @@ def forecast():
     demand = [round(26000 + 4000 * math.exp(-((h - 7) ** 2) / 6) + 6000 * math.exp(-((h - 19) ** 2) / 5)) for h in hours]
     db.forecasts.insert_one({"created_at": datetime.now(timezone.utc), "hours": hours, "demand_mw": demand})
     return {"hours": hours, "demand_mw": demand}
+
+@app.get("/history")
+def history():
+    # Returns a summary of the 5 most recent saved forecasts.
+    # It uses a MongoDB aggregation pipeline: each stage passes its
+    # result to the next one, like an assembly line.
+    pipeline = [
+        {"$sort": {"created_at": -1}},  # newest first
+        {"$limit": 5},                  # keep only 5 documents
+        {"$project": {                  # reshape what we send back
+            "_id": 0,
+            "created_at": 1,
+            "peak_mw": {"$max": "$demand_mw"},
+            "average_mw": {"$avg": "$demand_mw"},
+        }},
+    ]
+    return list(db.forecasts.aggregate(pipeline))
