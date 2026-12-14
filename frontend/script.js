@@ -9,10 +9,7 @@ let currentSlide = 0;
 let slideTimer = null;
 
 /* ---------- Browser / Navigator Info ---------- */
-function displayNavigatorInfo() {
-  const box = document.getElementById("navigator-info");
-  if (!box) return;
-
+function getBrowserInfoHtml() {
   const appName = navigator.appName;
   const appCodeName = navigator.appCodeName;
   const userAgent = navigator.userAgent;
@@ -20,6 +17,8 @@ function displayNavigatorInfo() {
   const language = navigator.language;
   const onLine = navigator.onLine;
   const cookieEnabled = navigator.cookieEnabled;
+  const hardwareConcurrency = navigator.hardwareConcurrency ?? "N/A";
+  const maxTouchPoints = navigator.maxTouchPoints ?? "N/A";
 
   const javaEnabled =
     typeof navigator.javaEnabled === "function"
@@ -32,13 +31,36 @@ function displayNavigatorInfo() {
     vibrateStatus = "navigator.vibrate(10) called";
   }
 
-  box.innerHTML = `
+  return `
     <p><strong>Browser:</strong> ${appName} (${appCodeName})</p>
     <p><strong>Platform:</strong> ${platform} · <strong>Language:</strong> ${language}</p>
     <p><strong>Online:</strong> ${onLine} · <strong>Cookies:</strong> ${cookieEnabled}</p>
+    <p><strong>CPU threads:</strong> ${hardwareConcurrency} · <strong>Touch points:</strong> ${maxTouchPoints}</p>
     <p><strong>javaEnabled():</strong> ${javaEnabled} · <strong>vibrate():</strong> ${vibrateStatus}</p>
     <p><strong>User-Agent:</strong> ${userAgent}</p>
   `;
+}
+
+function displayNavigatorInfo() {
+  const box = document.getElementById("navigator-info");
+  if (!box) return;
+  box.innerHTML = getBrowserInfoHtml();
+}
+
+function toggleBrowserInfo() {
+  const box = document.getElementById("browserInfo");
+  const btn = document.getElementById("showBrowserInfo");
+  if (!box || !btn) return;
+
+  const isHidden = box.style.display === "none" || !box.style.display;
+  if (isHidden) {
+    box.innerHTML = getBrowserInfoHtml();
+    box.style.display = "block";
+    btn.textContent = "Hide Browser Info";
+  } else {
+    box.style.display = "none";
+    btn.textContent = "Show Browser Info";
+  }
 }
 
 /* ---------- Dashboard API Calls ---------- */
@@ -252,15 +274,19 @@ function filterHistory() {
 function openMenu() {
   const menu = document.getElementById("offcanvas-menu");
   const overlay = document.getElementById("offcanvas-overlay");
+  const toggle = document.getElementById("menu-toggle");
   if (menu) menu.classList.add("open");
   if (overlay) overlay.classList.add("show");
+  if (toggle) toggle.setAttribute("aria-expanded", "true");
 }
 
 function closeMenu() {
   const menu = document.getElementById("offcanvas-menu");
   const overlay = document.getElementById("offcanvas-overlay");
+  const toggle = document.getElementById("menu-toggle");
   if (menu) menu.classList.remove("open");
   if (overlay) overlay.classList.remove("show");
+  if (toggle) toggle.setAttribute("aria-expanded", "false");
 }
 
 function toggleSlideBar() {
@@ -386,15 +412,14 @@ function validateReview(event) {
   setFormMessage("review-message", "Review valid.", true);
 }
 
-function validateLogin(event) {
+function validateSignIn(event) {
   event.preventDefault();
   const user = document.getElementById("auth-username")?.value.trim();
   const pass = document.getElementById("auth-password")?.value;
-  const mode = document.querySelector('input[name="auth-mode"]:checked');
 
   if (!user || user.length < 3) {
     setFormMessage(
-      "login-message",
+      "signin-message",
       "Username/email must be at least 3 characters.",
       false,
     );
@@ -402,7 +427,7 @@ function validateLogin(event) {
   }
   if (!isValidEmail(user) && !/^[a-zA-Z0-9_]{3,20}$/.test(user)) {
     setFormMessage(
-      "login-message",
+      "signin-message",
       "Use a valid email or 3–20 char username.",
       false,
     );
@@ -415,27 +440,44 @@ function validateLogin(event) {
     !/[0-9]/.test(pass)
   ) {
     setFormMessage(
-      "login-message",
+      "signin-message",
       "Password must be 8+ chars with at least one letter and one number.",
       false,
     );
     return;
   }
-  if (!mode) {
-    setFormMessage("login-message", "Select Login or Register.", false);
-    return;
-  }
-  setFormMessage("login-message", "Validation passed.", true);
+  setFormMessage("signin-message", "Validation passed.", true);
+}
+
+/* ---------- Password Show/Hide Toggle ---------- */
+function initPasswordToggles() {
+  document.querySelectorAll(".password-toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+      const input = document.getElementById(targetId);
+      if (!input) return;
+
+      const isVisible = input.type === "text";
+      input.type = isVisible ? "password" : "text";
+      btn.classList.toggle("showing", !isVisible);
+      btn.setAttribute(
+        "aria-label",
+        isVisible ? "Show password" : "Hide password",
+      );
+      btn.setAttribute("aria-pressed", String(!isVisible));
+    });
+  });
 }
 
 /* ---------- Init & Events ---------- */
 function init() {
   displayNavigatorInfo();
   buildDots();
+  initPasswordToggles();
 
-  loadHealth();
-  loadForecast();
-  loadHistory();
+  if (document.getElementById("api-status")) loadHealth();
+  if (document.getElementById("chart")) loadForecast();
+  if (document.getElementById("history-list")) loadHistory();
 
   document.getElementById("menu-toggle")?.addEventListener("click", openMenu);
   document
@@ -462,7 +504,8 @@ function init() {
 
   document.getElementById("chart-stage")?.addEventListener("dblclick", () => {
     chartScale = 1;
-    document.getElementById("chart-stage").style.transform = "scale(1)";
+    const stage = document.getElementById("chart-stage");
+    if (stage) stage.style.transform = "scale(1)";
   });
 
   document
@@ -484,8 +527,8 @@ function init() {
     .getElementById("review-form")
     ?.addEventListener("submit", validateReview);
   document
-    .getElementById("login-form")
-    ?.addEventListener("submit", validateLogin);
+    .getElementById("signin-form")
+    ?.addEventListener("submit", validateSignIn);
   document
     .getElementById("slide-toggle")
     ?.addEventListener("click", toggleSlideBar);
@@ -500,6 +543,10 @@ function init() {
   document
     .getElementById("column-range")
     ?.addEventListener("input", (e) => changeColumns(e.target.value));
+
+  document
+    .getElementById("showBrowserInfo")
+    ?.addEventListener("click", toggleBrowserInfo);
 
   document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("mouseover", () => {

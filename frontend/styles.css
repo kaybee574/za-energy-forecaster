@@ -930,24 +930,153 @@ table tr:hover,
   background: #1f3543;
   color: #e2e8f0;
   margin-top: 24px;
-  padding: 22px 20px;
+  padding: 28px 20px 20px;
 }
 
-.footer-inner {
+.footer-content {
   max-width: 1380px;
   margin: 0 auto;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.site-footer h4 {
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+  color: #ffd000;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.short-cuts ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.short-cuts a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.88rem;
+}
+
+.short-cuts a:hover {
+  color: #ffd000;
+  /* text-decoration: underline; */
+}
+
+.author-contact {
+  font-style: normal;
+}
+
+.author-contact dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.author-contact dt {
+  font-weight: 700;
+  color: #f8fafc;
+  font-size: 0.86rem;
+}
+
+.author-contact dd {
+  margin: 0 0 4px;
+  font-size: 0.84rem;
+  word-break: break-word;
+}
+
+.author-contact a,
+.footer-social a {
+  color: #ffd000;
+  text-decoration: none;
+}
+
+.author-contact a:hover,
+.footer-social a:hover {
+  text-decoration: underline;
+}
+
+.footer-social .social-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-social .social-list a {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.footer-bottom {
+  padding-top: 18px;
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  align-items: flex-start;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.site-footer a {
-  color: #ffd000;
+.footer-brand h4 {
+  margin-bottom: 6px;
 }
 
-.site-footer h3 {
-  margin-top: 0;
+.footer-brand p {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+}
+
+.footer-location {
+  margin-top: 10px !important;
+  font-size: 0.8rem !important;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.browser-info-wrap {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.browser-info-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid rgba(255, 208, 0, 0.5);
+  color: #ffd000;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.browser-info-btn:hover {
+  background: rgba(255, 208, 0, 0.12);
+}
+
+.browser-info-box {
+  background: #f8fafc;
+  color: #1f2937;
+  padding: 15px;
+  margin: 14px auto 0;
+  max-width: 680px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  word-break: break-word;
 }
 
 /* ---------- Utility Button ---------- */
@@ -971,6 +1100,54 @@ table tr:hover,
 
 .btn:hover {
   opacity: 0.9;
+}
+
+/* ---------- Other Pages (forecast.html / history.html) ---------- */
+nav {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d1d5db;
+}
+
+nav a {
+  margin-right: 16px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.8rem;
+}
+
+canvas {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+
+tr:last-child td {
+  border-bottom: none;
 }
 
 /* ============================================================
@@ -1028,6 +1205,9 @@ table tr:hover,
   .top-bar-inner {
     padding: 10px 14px;
   }
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1042,3 +1222,201 @@ table tr:hover,
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Sign In / Register Card ---------- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 60vh;
+  padding: 36px 20px 50px;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 430px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 30px 28px 24px;
+  box-shadow: 0 10px 28px rgba(16, 42, 67, 0.18);
+}
+
+.signup-container h1 {
+  margin: 0 0 20px;
+  font-size: 1.65rem;
+  text-align: center;
+  color: #1f3543;
+}
+
+.signup-container .error-message {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.signup-container .success-message {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.signup-container .formrow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.signup-container .formrow label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.signup-container .formrow input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 0.94rem;
+  font-family: inherit;
+}
+
+.signup-container .formrow input:focus {
+  outline: 2px solid #2563eb;
+  border-color: #2563eb;
+}
+
+.myButton {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.myButton:hover {
+  background: #1d4ed8;
+}
+
+.myButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.back-link {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 14px 0 0;
+}
+
+.auth-switch a {
+  color: #2563eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Icon Images ---------- */
+.ui-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  object-fit: contain;
+  vertical-align: -0.2rem;
+  flex-shrink: 0;
+}
+
+/* ---------- Password Field with Show/Hide Toggle ---------- */
+.password-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.password-toggle:hover {
+  background: #f1f5f9;
+}
+
+.password-toggle img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+/* Default (password hidden): show eye.png, hide hidden.png */
+.password-toggle .icon-eye {
+  display: block;
+}
+
+.password-toggle .icon-hidden {
+  display: none;
+}
+
+/* When password is visible: hide eye.png, show hidden.png */
+.password-toggle.showing .icon-eye {
+  display: none;
+}
+
+.password-toggle.showing .icon-hidden {
+  display: block;
+}
+
+/* div.footer-bottom {
+  position: relative;
+} */

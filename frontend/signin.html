@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — SA Energy Demand Forecaster</title>
+    <script src="config.js"></script>
+
+    <!-- External CSS file -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="sa-welcome">
+    <!-- Page Header -->
+    <header class="top-bar" id="top">
+      <div class="top-bar-inner">
+        <h1 class="brand-title">South African Energy Demand Forecaster</h1>
+
+        <!-- Mobile Menu Button -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="offcanvas-menu"
+        >
+          Menu
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="top-nav" id="top-nav">
+          <a href="index.html">Home</a>
+          <a href="forecast.html">Forecast</a>
+          <a href="history.html">History</a>
+          <a class="active" href="signin.html">Sign In</a>
+
+          <!-- Dropdown Menu -->
+          <div class="dropdown">
+            <a href="#signin" class="dropbtn">More ▾</a>
+            <div class="dropdown-content">
+              <a href="index.html#about">About Us</a>
+              <a href="index.html#tables">Tables</a>
+              <a href="index.html#forms">Forms</a>
+              <a href="index.html#contact">Contact</a>
+            </div>
+          </div>
+
+          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener"
+            >API Docs</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Mobile Off-canvas Menu -->
+    <div class="offcanvas-overlay" id="offcanvas-overlay"></div>
+    <aside class="offcanvas" id="offcanvas-menu" aria-label="Mobile menu">
+      <button
+        class="offcanvas-close"
+        id="offcanvas-close"
+        aria-label="Close menu"
+      >
+        ✕
+      </button>
+      <h3>Menu</h3>
+      <ul class="link-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forecast.html">Forecast</a></li>
+        <li><a href="history.html">History</a></li>
+        <li><a href="signin.html">Sign In</a></li>
+        <li><a href="index.html#about">About Us</a></li>
+        <li><a href="index.html#tables">Tables</a></li>
+        <li><a href="index.html#forms">Forms</a></li>
+        <li><a href="http://127.0.0.1:8000/docs">API Docs</a></li>
+      </ul>
+    </aside>
+
+    <!-- Status Ticker Bar -->
+    <div class="ticker-bar" id="ticker">
+      <span id="ticker-text">
+        Sign in to manage your forecasts and reviews.
+      </span>
+      <button id="slide-toggle" class="slide-toggle">Hide ▲</button>
+    </div>
+
+    <!-- Sign In Card -->
+    <main class="page-main auth-page">
+      <div class="signup-container" id="signin">
+        <h1>Sign In</h1>
+
+        <div
+          id="signin-message"
+          class="error-message"
+          style="display: none"
+        ></div>
+
+        <form id="signin-form" novalidate>
+          <div class="formrow">
+            <label for="auth-username">Email or Username:</label>
+            <input
+              type="text"
+              id="auth-username"
+              name="auth-username"
+              placeholder="you@example.com or username"
+              required
+            />
+          </div>
+
+          <div class="formrow">
+            <label for="auth-password">Password:</label>
+            <div class="password-field">
+              <input
+                type="password"
+                id="auth-password"
+                name="auth-password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="auth-password"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <img
+                  class="icon-eye"
+                  src="icons/eye.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <img
+                  class="icon-hidden"
+                  src="icons/hidden.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="auth-submit" class="myButton">
+            Sign In
+          </button>
+        </form>
+
+        <p class="auth-switch">
+          Don't have an account?
+          <a href="register.html">Register</a>
+        </p>
+
+        <a href="index.html" class="back-link">Back to Home</a>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+      <div class="footer-content">
+        <!-- Three-column layout -->
+        <div class="footer-main">
+          <!-- Quick Links -->
+          <nav class="short-cuts" aria-label="Footer quick links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="forecast.html">Forecast</a></li>
+              <li><a href="history.html">History</a></li>
+              <li><a href="signin.html">Sign In</a></li>
+              <li><a href="index.html#about">About Us</a></li>
+              <li>
+                <a
+                  href="http://127.0.0.1:8000/docs"
+                  target="_blank"
+                  rel="noopener"
+                  >API Docs</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Author Contact Details -->
+          <section class="footer-contact">
+            <address class="author-contact">
+              <h4>Author Contact</h4>
+              <dl>
+                <dt>Karabo Mgwenya</dt>
+                <dd>
+                  <a href="mailto:karabomgwenya@yahoo.com"
+                    >karabomgwenya@yahoo.com</a
+                  >
+                </dd>
+
+                <dt>GitHub</dt>
+                <dd>
+                  <a
+                    href="https://github.com/kaybee574/za-energy-forecaster"
+                    target="_blank"
+                    rel="noopener"
+                    >kaybee574/za-energy-forecaster</a
+                  >
+                </dd>
+              </dl>
+            </address>
+          </section>
+
+          <!-- Connect / Social -->
+          <section class="footer-social">
+            <h4>Connect With Us</h4>
+            <ul class="social-list">
+              <li>
+                <a
+                  href="https://github.com/kaybee574"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/karabo-mgwenya-626200409"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://x.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >X / Twitter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube</a
+                >
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Brand info and copyright -->
+        <div class="footer-bottom">
+          <section class="footer-brand">
+            <h4>SA Energy Demand Forecaster</h4>
+            <p>
+              <strong
+                >Copyright &copy; 2026 SA Energy Demand Forecaster.</strong
+              >
+            </p>
+            <p class="footer-location">
+              South Africa<br />
+              FastAPI &middot; MongoDB &middot; Chart.js
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Browser Info Section -->
+      <div class="browser-info-wrap">
+        <button type="button" id="showBrowserInfo" class="browser-info-btn">
+          Show Browser Info
+        </button>
+        <div
+          id="browserInfo"
+          class="browser-info-box"
+          style="display: none"
+        ></div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

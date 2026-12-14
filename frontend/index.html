@@ -6,23 +6,35 @@
     <title>South African Energy Demand Forecaster</title>
     <script src="config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+
+    <!-- External CSS file -->
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="sa-welcome">
-    <!-- Header and navigation -->
+    <!-- Page Header -->
     <header class="top-bar" id="top">
       <div class="top-bar-inner">
-        <div class="brand-title">South African Energy Demand Forecaster</div>
+        <h1 class="brand-title">South African Energy Demand Forecaster</h1>
 
-        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
-          ☰ Menu
+        <!-- Mobile Menu Button -->
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="offcanvas-menu"
+        >
+          Menu
         </button>
 
+        <!-- Desktop Navigation -->
         <nav class="top-nav" id="top-nav">
           <a class="active" href="index.html">Home</a>
           <a href="forecast.html">Forecast</a>
           <a href="history.html">History</a>
+          <a href="signin.html">Sign In</a>
 
+          <!-- Dropdown Menu -->
           <div class="dropdown">
             <a href="#about" class="dropbtn">More ▾</a>
             <div class="dropdown-content">
@@ -41,7 +53,7 @@
       </div>
     </header>
 
-    <!-- Mobile off-canvas menu -->
+    <!-- Mobile Off-canvas Menu -->
     <div class="offcanvas-overlay" id="offcanvas-overlay"></div>
     <aside class="offcanvas" id="offcanvas-menu" aria-label="Mobile menu">
       <button
@@ -56,6 +68,7 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="forecast.html">Forecast</a></li>
         <li><a href="history.html">History</a></li>
+        <li><a href="signin.html">Sign In</a></li>
         <li><a href="#about">About Us</a></li>
         <li><a href="#operations">Operations</a></li>
         <li><a href="#tables">Tables</a></li>
@@ -64,7 +77,7 @@
       </ul>
     </aside>
 
-    <!-- Status ticker bar -->
+    <!-- Status Ticker Bar -->
     <div class="ticker-bar" id="ticker">
       <span id="ticker-text">
         Live Grid Monitor — 24-hour demand forecasts served by FastAPI and
@@ -73,11 +86,11 @@
       <button id="slide-toggle" class="slide-toggle">Hide ▲</button>
     </div>
 
-    <!-- Hero metrics -->
+    <!-- Hero Metrics -->
     <section class="sky-hero">
       <div class="sky-hero-inner">
         <div class="sa-logo-card">
-          <div class="logo-mark">⚡</div>
+          <!-- <div class="logo-mark">⚡</div> -->
           <div>
             <strong>SA Energy</strong>
             <span>Demand Forecaster</span>
@@ -90,42 +103,42 @@
             <strong>National Grid (SA)</strong>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">🌅</span>
+            <!-- <span class="metric-icon">🌅</span> -->
             <div>
               <span class="metric-label">Morning Peak</span>
               <strong>30,000 MW</strong>
             </div>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">🌇</span>
+            <!-- <span class="metric-icon">🌇</span> -->
             <div>
               <span class="metric-label">Evening Peak</span>
               <strong>32,000 MW</strong>
             </div>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">🏭</span>
+            <!-- <span class="metric-icon">🏭</span> -->
             <div>
               <span class="metric-label">Base Load</span>
               <strong>26,000 MW</strong>
             </div>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">📊</span>
+            <!-- <span class="metric-icon">📊</span> -->
             <div>
               <span class="metric-label">Avg Demand</span>
               <strong id="hero-avg">27,713 MW</strong>
             </div>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">🗄️</span>
+            <!-- <span class="metric-icon">🗄️</span> -->
             <div>
               <span class="metric-label">Saved Runs</span>
               <strong id="saved-count">—</strong>
             </div>
           </div>
           <div class="metric-item">
-            <span class="metric-icon">🟢</span>
+            <!-- <span class="metric-icon">🟢</span> -->
             <div>
               <span class="metric-label">Backend</span>
               <strong id="api-status">Checking...</strong>
@@ -143,7 +156,7 @@
       </div>
     </div>
 
-    <!-- Main dashboard -->
+    <!-- Main Dashboard -->
     <main class="dashboard-grid">
       <section id="forecast-panel" class="panel-map">
         <div class="zoom-controls">
@@ -224,10 +237,6 @@
             <div class="forecast-row">Loading from MongoDB...</div>
           </div>
         </div>
-
-        <div id="navigator-info" class="navigator-box">
-          Checking browser info...
-        </div>
       </aside>
     </main>
 
@@ -290,7 +299,7 @@
     </section>
 
     <!-- Operations and lists -->
-    <section id="operations" class="content-section">
+    <!-- <section id="operations" class="content-section">
       <h2>Operations &amp; Lists</h2>
 
       <h3>How it works</h3>
@@ -359,7 +368,7 @@
           >
         </li>
       </ul>
-    </section>
+    </section> -->
 
     <!-- Data tables -->
     <section id="tables" class="content-section">
@@ -545,52 +554,13 @@
         <button type="submit" class="btn primary">Submit Review</button>
         <p class="form-message" id="review-message"></p>
       </form>
-
-      <form id="login-form" class="app-form" novalidate>
-        <h3>Login / Register</h3>
-        <div class="form-row">
-          <label for="auth-username">Username or Email</label>
-          <input
-            type="text"
-            id="auth-username"
-            name="auth-username"
-            placeholder="username or email"
-            required
-          />
-        </div>
-        <div class="form-row">
-          <label for="auth-password">Password</label>
-          <input
-            type="password"
-            id="auth-password"
-            name="auth-password"
-            placeholder="min 8 chars, letter + number"
-            required
-          />
-        </div>
-        <div class="form-row">
-          <label>Mode</label>
-          <div class="radio-group">
-            <label
-              ><input type="radio" name="auth-mode" value="login" required />
-              Login</label
-            >
-            <label
-              ><input type="radio" name="auth-mode" value="register" />
-              Register</label
-            >
-          </div>
-        </div>
-        <button type="submit" class="btn primary">Continue</button>
-        <p class="form-message" id="login-message"></p>
-      </form>
     </section>
 
     <!-- Media and social links -->
     <section id="media" class="content-section">
       <h2>Media &amp; Social</h2>
 
-      <video controls width="420" class="video-box">
+      <!-- <video controls width="420" class="video-box">
         <source src="media/demo.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
@@ -601,8 +571,27 @@
           type="video/mp4"
         />
         Your browser does not support the video tag.
-      </video>
+      </video> -->
 
+      <iframe
+        src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1147818011212094&show_text=false&width=420"
+        width="420"
+        height="236"
+        style="border: none; overflow: hidden"
+        scrolling="no"
+        frameborder="0"
+        allowfullscreen="true"
+        allow="
+          autoplay;
+          clipboard-write;
+          encrypted-media;
+          picture-in-picture;
+          web-share;
+        "
+        title="Facebook project reel"
+        loading="lazy"
+        class="video-box"
+      ></iframe>
       <iframe
         width="420"
         height="236"
@@ -612,7 +601,7 @@
         class="video-box"
       ></iframe>
 
-      <object
+      <!-- <object
         data="media/demo.pdf"
         type="application/pdf"
         width="420"
@@ -623,53 +612,126 @@
           PDF plug-in not available.
           <a href="media/demo.pdf">Download the demo PDF</a>.
         </p>
-      </object>
-
-      <h3>Connect with us</h3>
-      <ul class="social-list">
-        <li>
-          <a href="https://github.com/kaybee574" target="_blank" rel="noopener"
-            >GitHub</a
-          >
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
-            >LinkedIn</a
-          >
-        </li>
-        <li>
-          <a href="https://x.com/" target="_blank" rel="noopener"
-            >X / Twitter</a
-          >
-        </li>
-        <li>
-          <a href="https://www.youtube.com/" target="_blank" rel="noopener"
-            >YouTube</a
-          >
-        </li>
-      </ul>
+      </object> -->
     </section>
 
     <!-- Footer -->
     <footer id="contact" class="site-footer">
-      <div class="footer-inner">
-        <div>
-          <h3>South African Energy Demand Forecaster</h3>
-          <p>&copy; 2026 Karabo. All rights reserved.</p>
+      <div class="footer-content">
+        <!-- Three-column layout -->
+        <div class="footer-main">
+          <!-- Quick Links -->
+          <nav class="short-cuts" aria-label="Footer quick links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="forecast.html">Forecast</a></li>
+              <li><a href="history.html">History</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#forms">Forms</a></li>
+              <li>
+                <a
+                  href="http://127.0.0.1:8000/docs"
+                  target="_blank"
+                  rel="noopener"
+                  >API Docs</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Author Contact Details -->
+          <section class="footer-contact">
+            <address class="author-contact">
+              <h4>Author Contact</h4>
+              <dl>
+                <dt>Karabo Mgwenya</dt>
+                <dd>
+                  <a href="mailto:karabomgwenya@yahoo.com"
+                    >karabomgwenya@yahoo.com</a
+                  >
+                </dd>
+
+                <dt>GitHub</dt>
+                <dd>
+                  <a
+                    href="https://github.com/kaybee574/za-energy-forecaster"
+                    target="_blank"
+                    rel="noopener"
+                    >kaybee574/za-energy-forecaster</a
+                  >
+                </dd>
+              </dl>
+            </address>
+          </section>
+
+          <!-- Connect / Social -->
+          <section class="footer-social">
+            <h4>Connect With Us</h4>
+            <ul class="social-list">
+              <li>
+                <a
+                  href="https://github.com/kaybee574"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/karabo-mgwenya-626200409"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LinkedIn</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://x.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >X / Twitter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >YouTube</a
+                >
+              </li>
+            </ul>
+          </section>
         </div>
-        <address>
-          Author: Karabo<br />
-          Email: <a href="mailto:kaybee574@example.com">kaybee574@example.com</a
-          ><br />
-          GitHub:
-          <a
-            href="https://github.com/kaybee574/za-energy-forecaster"
-            target="_blank"
-            rel="noopener"
-          >
-            github.com/kaybee574/za-energy-forecaster
-          </a>
-        </address>
+
+        <!-- Brand info and copyright -->
+        <div class="footer-bottom">
+          <section class="footer-brand">
+            <h4>SA Energy Demand Forecaster</h4>
+            <p>
+              <strong
+                >Copyright &copy; 2026 SA Energy Demand Forecaster.</strong
+              >
+            </p>
+            <p class="footer-location">
+              South Africa<br />
+              FastAPI &middot; MongoDB &middot; Chart.js
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <!-- Browser Info Section -->
+      <div class="browser-info-wrap">
+        <button type="button" id="showBrowserInfo" class="browser-info-btn">
+          Show Browser Info
+        </button>
+        <div
+          id="browserInfo"
+          class="browser-info-box"
+          style="display: none"
+        ></div>
       </div>
     </footer>
 
