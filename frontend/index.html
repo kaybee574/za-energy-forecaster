@@ -3,38 +3,71 @@
   <head>
     <meta charset="UTF-8" />
     <title>SA Energy Demand Forecaster</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <nav>
-      <a href="index.html">Forecast</a> |
+      <a href="index.html">Home</a> | <a href="forecast.html">Forecast</a> |
       <a href="history.html">History</a>
     </nav>
-    <h1>South African Energy Demand Forecast</h1>
-    <canvas id="chart" width="800" height="400"></canvas>
+
+    <header class="hero">
+      <h1>South African Energy Demand Forecaster</h1>
+      <p>
+        A containerised full-stack app that forecasts 24-hour electricity
+        demand, stores every forecast in MongoDB, and plots it live in the
+        browser.
+      </p>
+
+      <p id="api-status" class="badge">Checking backend status...</p>
+
+      <div class="actions">
+        <a class="btn primary" href="forecast.html">View Live Forecast</a>
+        <a class="btn" href="history.html">View Forecast History</a>
+      </div>
+    </header>
+
+    <section class="cards">
+      <article class="card">
+        <h2>Backend</h2>
+        <p>
+          FastAPI (Python) serves <code>/health</code>,
+          <code>/forecast</code> and <code>/history</code> as JSON.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Database</h2>
+        <p>
+          MongoDB stores every forecast with a UTC timestamp.
+          <code>/history</code> summarises recent runs with an aggregation
+          pipeline.
+        </p>
+      </article>
+      <article class="card">
+        <h2>Frontend</h2>
+        <p>
+          Static HTML pages fetch live data from the API and render a Chart.js
+          demand curve and history table.
+        </p>
+      </article>
+    </section>
+
     <script>
-      async function drawChart() {
-        // Asks our FastAPI backend for the 24-hour forecast,
-        // then plots it as a line chart using Chart.js.
-        const response = await fetch("http://127.0.0.1:8000/forecast");
-        const data = await response.json();
-        new Chart(document.getElementById("chart"), {
-          type: "line",
-          data: {
-            labels: data.hours,
-            datasets: [
-              {
-                label: "Demand (MW)",
-                data: data.demand_mw,
-                borderColor: "#e8a317",
-                tension: 0.3,
-              },
-            ],
-          },
-        });
+      async function checkApi() {
+        // Dynamically checks the FastAPI /health endpoint and updates the badge.
+        const badge = document.getElementById("api-status");
+        try {
+          const response = await fetch("http://127.0.0.1:8000/health");
+          const data = await response.json();
+          badge.textContent = "Backend Online · " + data.project;
+          badge.classList.add("online");
+        } catch (error) {
+          badge.textContent =
+            "Backend Offline — start FastAPI to load live data";
+          badge.classList.add("offline");
+        }
       }
-      drawChart();
+      checkApi();
     </script>
   </body>
 </html>
