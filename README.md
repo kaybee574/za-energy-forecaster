@@ -6,11 +6,11 @@ A containerised full-stack app that serves 24-hour electricity demand forecasts 
 
 ## Architecture
 
-| Service  | Tech                       | Role                                                        |
-| -------- | -------------------------- | ----------------------------------------------------------- |
-| Backend  | FastAPI (Python)           | Serves forecasts as JSON and saves each one to the database |
-| Database | MongoDB                    | Stores every forecast with a timestamp                      |
-| Frontend | HTML, JavaScript, Chart.js | Fetches the forecast and plots it                           |
+| Service  | Tech                                   | Role                                                                  |
+| -------- | -------------------------------------- | --------------------------------------------------------------------- |
+| Backend  | FastAPI (Python)                       | Serves forecasts as JSON and saves each one to the database           |
+| Database | MongoDB                                | Stores every forecast with a timestamp                                |
+| Frontend | Static HTML, CSS, JavaScript, Chart.js | Three pages (Home, Forecast, History) fetching live data from the API |
 
 ## API
 
@@ -26,6 +26,8 @@ docker compose up --build
 
 Then open http://localhost:8080 (frontend) or http://localhost:8000/docs (API docs).
 
+Nginx serves the frontend on port 8080 and proxies `/api/*` to the backend container, so the frontend uses relative URLs in Docker and `http://127.0.0.1:8000` when opened locally from disk.
+
 ## Run locally (Windows)
 
 1. Install Python 3.12+ and MongoDB Community Server (running on `localhost:27017`).
@@ -40,6 +42,17 @@ python -m venv .venv
 
 3. Open `frontend/index.html` in your browser.
 
+## Frontend structure
+
+| File            | Purpose                                                        |
+| --------------- | -------------------------------------------------------------- |
+| `index.html`    | Welcome / landing page with live backend status badge          |
+| `forecast.html` | 24-hour demand chart (Chart.js)                                |
+| `history.html`  | Table of the 5 most recent forecasts                           |
+| `styles.css`    | Shared stylesheet for all pages                                |
+| `config.js`     | Chooses `http://127.0.0.1:8000` locally or `/api` behind Nginx |
+| `nginx.conf`    | Nginx config: static files + `/api` reverse proxy              |
+
 ## Tests and formatting
 
 ```bash
@@ -51,8 +64,8 @@ python -m black .    # code formatting
 ## Roadmap
 
 - [x] `/history` endpoint using a MongoDB aggregation pipeline
+- [x] History page in the frontend showing past forecasts
 - [ ] Train a real time-series model (scikit-learn) on South African load data
-- [ ] History page in the frontend showing past forecasts
 - [ ] Load-shedding stage as a model feature
 - [ ] Deploy online with MongoDB Atlas
 
