@@ -1,36 +1,55 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Forecast History — SA Energy Demand Forecaster</title>
     <script src="config.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <nav>
-      <a href="index.html">Home</a> | <a href="forecast.html">Forecast</a> |
-      <a href="history.html">History</a>
-    </nav>
+  <body class="sa-welcome">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-title">South African Energy Demand Forecaster</div>
+        <nav class="top-nav">
+          <a href="index.html">Home</a>
+          <a href="forecast.html">Forecast</a>
+          <a class="active" href="history.html">History</a>
+          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noopener"
+            >API Docs</a
+          >
+        </nav>
+      </div>
+    </header>
 
-    <h1>Recent Forecasts</h1>
-    <table border="1" cellpadding="6">
-      <thead>
-        <tr>
-          <th>Created (local time)</th>
-          <th>Peak MW</th>
-          <th>Average MW</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+    <main class="page-main">
+      <section class="content-section">
+        <h1>Recent Forecasts</h1>
+        <p class="page-subtitle">
+          The 5 most recent saved runs from MongoDB, summarised with an
+          aggregation pipeline.
+        </p>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Created (local time)</th>
+              <th>Peak MW</th>
+              <th>Average MW</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </section>
+    </main>
 
     <script>
       async function loadHistory() {
-        // Fetches the 5 latest forecast summaries from our FastAPI /history endpoint.
+        // Fetches the 5 latest forecast summaries from FastAPI /history.
         const response = await fetch(API_BASE + "/history");
         const history = await response.json();
         const rows = document.getElementById("rows");
         rows.innerHTML = "";
+
         for (const item of history) {
           const tr = document.createElement("tr");
           const created = new Date(item.created_at).toLocaleString();

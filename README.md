@@ -46,10 +46,11 @@ python -m venv .venv
 
 | File            | Purpose                                                        |
 | --------------- | -------------------------------------------------------------- |
-| `index.html`    | Welcome / landing page with live backend status badge          |
-| `forecast.html` | 24-hour demand chart (Chart.js)                                |
+| `index.html`    | Welcome / landing page with live backend status and dashboard  |
+| `forecast.html` | Full-page 24-hour demand chart (Chart.js)                      |
 | `history.html`  | Table of the 5 most recent forecasts                           |
-| `styles.css`    | Shared stylesheet for all pages                                |
+| `styles.css`    | Shared responsive stylesheet for all pages                     |
+| `script.js`     | Dashboard behaviour, slideshow, validation, and UI controls    |
 | `config.js`     | Chooses `http://127.0.0.1:8000` locally or `/api` behind Nginx |
 | `nginx.conf`    | Nginx config: static files + `/api` reverse proxy              |
 
@@ -65,6 +66,7 @@ python -m black .    # code formatting
 
 - [x] `/history` endpoint using a MongoDB aggregation pipeline
 - [x] History page in the frontend showing past forecasts
+- [x] Responsive dashboard, forms, tables, and interactive gallery
 - [ ] Train a real time-series model (scikit-learn) on South African load data
 - [ ] Load-shedding stage as a model feature
 - [ ] Deploy online with MongoDB Atlas
